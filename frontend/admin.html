@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin CMS | Rajat.dev Portfolio</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="/" class="logo">Rajat<span>.dev</span> <small class="admin-pill">Admin</small></a>
+      <nav class="nav-links">
+        <a href="/">← Back to Portfolio</a>
+        <button id="logout-btn" class="btn btn-outline btn-sm hidden" type="button">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- Login View -->
+    <section id="login-view" class="auth-wrapper">
+      <div class="card auth-card">
+        <span class="badge">Protected Endpoint • Bearer Token Auth</span>
+        <h1>Admin CMS Login</h1>
+        <p class="muted-text">
+          Sign in to manage projects, skills, and visitor inquiries stored in SQLite.
+        </p>
+
+        <form id="login-form" class="mt-1">
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" value="rajat" required />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter admin password" required />
+          </div>
+         
+          <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+          <p class="form-feedback" id="login-feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboard-view" class="hidden">
+      <div class="dashboard-header">
+        <div>
+          <span class="section-eyebrow">Content Management System</span>
+          <h1>Portfolio Control Panel</h1>
+        </div>
+        <span class="badge" id="admin-welcome">Signed in</span>
+      </div>
+
+      <!-- Summary Cards -->
+      <div class="admin-stats-grid">
+        <div class="card admin-stat">
+          <span class="stat-label">Total Projects</span>
+          <strong class="stat-value" id="adm-projects">0</strong>
+        </div>
+        <div class="card admin-stat">
+          <span class="stat-label">Skills Listed</span>
+          <strong class="stat-value" id="adm-skills">0</strong>
+        </div>
+        <div class="card admin-stat">
+          <span class="stat-label">Unread Messages</span>
+          <strong class="stat-value" id="adm-unread">0</strong>
+        </div>
+        <div class="card admin-stat">
+          <span class="stat-label">Total Visits</span>
+          <strong class="stat-value" id="adm-views">0</strong>
+        </div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Add Project Form -->
+        <div class="card">
+          <h2>Add New Project</h2>
+          <form id="add-project-form" class="mt-1">
+            <div class="form-group">
+              <label for="proj-title">Title</label>
+              <input type="text" id="proj-title" placeholder="e.g. Smart Attendance Tracker" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="proj-category">Category</label>
+                <input type="text" id="proj-category" placeholder="Full-Stack / Systems & C++ / AI & Vision" required />
+              </div>
+              <div class="form-group">
+                <label for="proj-github">GitHub URL</label>
+                <input type="url" id="proj-github" placeholder="https://github.com/rajat-create/..." />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="proj-summary">Short Summary</label>
+              <input type="text" id="proj-summary" placeholder="One-line summary for project cards" required />
+            </div>
+            <div class="form-group">
+              <label for="proj-description">Detailed Description</label>
+              <textarea id="proj-description" placeholder="Architecture, features, and engineering details..." required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="proj-tech">Tech Stack (comma-separated)</label>
+              <input type="text" id="proj-tech" placeholder="Python, Starlette, SQLite, JavaScript" required />
+            </div>
+            <div class="form-group">
+              <label for="proj-highlights">Highlights (comma-separated)</label>
+              <input type="text" id="proj-highlights" placeholder="REST API, Unit Tested, Responsive UI" />
+            </div>
+            <button type="submit" class="btn btn-primary">Create Project</button>
+            <p class="form-feedback" id="project-form-feedback"></p>
+          </form>
+        </div>
+
+        <!-- Add Skill Form -->
+        <div class="card">
+          <h2>Add Technical Skill</h2>
+          <form id="add-skill-form" class="mt-1">
+            <div class="form-group">
+              <label for="skill-category">Category</label>
+              <input type="text" id="skill-category" placeholder="Web Development / Languages / Databases & Tools" required />
+            </div>
+            <div class="form-group">
+              <label for="skill-name">Skill Name</label>
+              <input type="text" id="skill-name" placeholder="e.g. Docker" required />
+            </div>
+            <div class="form-group">
+              <label for="skill-proficiency">Proficiency (1-100)</label>
+              <input type="number" id="skill-proficiency" min="1" max="100" value="85" required />
+            </div>
+            <button type="submit" class="btn btn-primary">Add Skill</button>
+            <p class="form-feedback" id="skill-form-feedback"></p>
+          </form>
+
+          <h3 class="mt-2">Existing Skills</h3>
+          <div id="admin-skills-list" class="admin-chip-list mt-1"></div>
+        </div>
+      </div>
+
+      <!-- Existing Projects Table -->
+      <div class="card mt-2">
+        <h2>Manage Projects</h2>
+        <div id="admin-projects-list" class="admin-list mt-1"></div>
+      </div>
+
+      <!-- Contact Messages Inbox -->
+      <div class="card mt-2">
+        <h2>Contact Inbox</h2>
+        <div id="admin-messages-list" class="admin-list mt-1"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

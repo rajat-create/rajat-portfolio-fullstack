@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Rajat — B.Tech 3rd Year CSE Student & Full-Stack Web Developer Portfolio"
+  />
+  <title>Rajat | CSE Student &amp; Full-Stack Developer</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#top" class="logo" id="brand-logo">Rajat<span>.dev</span></a>
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links">
+        <a href="#about">About</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="/admin.html" class="nav-admin-link">Admin CMS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <span class="badge" id="hero-badge">B.Tech CSE (3rd Year) • Full-Stack &amp; Systems Developer</span>
+      <h1 id="hero-title">
+        Hi, I'm <span id="hero-name">Rajat</span>.<br />
+        <span class="headline-sub" id="hero-headline">I build clean, scalable web &amp; software systems.</span>
+      </h1>
+      <p class="hero-lead" id="hero-bio">
+        Computer Science undergraduate passionate about full-stack web engineering, interactive data dashboards, and performance-driven backend systems.
+      </p>
+
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+        <a href="#contact" class="btn btn-outline">Get In Touch</a>
+        <a href="https://github.com/rajat-create" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" id="hero-github">
+          GitHub Profile ↗
+        </a>
+      </div>
+
+      <div class="stats-strip" id="stats-strip">
+        <div class="stat-item">
+          <span class="stat-value" id="stat-projects">--</span>
+          <span class="stat-label">Projects in DB</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-skills">--</span>
+          <span class="stat-label">Technical Skills</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-views">--</span>
+          <span class="stat-label">Recorded Visits</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value stat-online" id="stat-health">Checking...</span>
+          <span class="stat-label">API &amp; SQLite Status</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Education -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Profile</span>
+          <h2>About Me</h2>
+        </div>
+        <div class="about-grid">
+          <article class="card">
+            <h3>Who I Am</h3>
+            <p id="about-bio-primary"></p>
+            <p id="about-bio-secondary" class="mt-1"></p>
+          </article>
+
+          <article class="card education-card">
+            <h3>Education &amp; Focus</h3>
+            <p class="edu-degree" id="edu-degree">B.Tech in Computer Science &amp; Engineering</p>
+            <p class="edu-meta" id="edu-meta">3rd Year Undergraduate • Uttarakhand, India</p>
+            <h4 class="coursework-title">Core Coursework</h4>
+            <ul class="coursework-list" id="coursework-list"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Layer Architecture Showcase (B.Tech 3rd Year Project Overview) -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">B.Tech 3rd Year Project Design</span>
+          <h2>4-Tier System Architecture</h2>
+        </div>
+        <div class="arch-grid">
+          <div class="card arch-card">
+            <span class="arch-step">01 • Presentation</span>
+            <h3>Frontend (<code>frontend/</code>)</h3>
+            <p>Semantic HTML5, modular CSS3 design tokens, and ES6+ Fetch client rendering dynamic portfolio data and the Admin CMS portal.</p>
+          </div>
+          <div class="card arch-card">
+            <span class="arch-step">02 • Application</span>
+            <h3>Backend (<code>backend/</code>)</h3>
+            <p>RESTful controllers, input validators, service layer logic, PBKDF2-HMAC-SHA256 hashing, and HMAC-signed token authentication.</p>
+          </div>
+          <div class="card arch-card">
+            <span class="arch-step">03 • Runtime</span>
+            <h3>Server (<code>server/</code>)</h3>
+            <p>Starlette + Uvicorn ASGI server handling static assets, CORS policy, security headers, request latency logging, and app lifecycle.</p>
+          </div>
+          <div class="card arch-card">
+            <span class="arch-step">04 • Persistence</span>
+            <h3>Database (<code>database/</code>)</h3>
+            <p>Normalized SQLite 3 relational schema with WAL mode, foreign keys, automated seeding, and parameterized repository queries.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Capabilities</span>
+          <h2>Technical Skills</h2>
+        </div>
+        <div class="skills-grid" id="skills-grid">
+          <div class="loading-state">Loading skills from database...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header projects-header">
+          <div>
+            <span class="section-eyebrow">Engineering Work</span>
+            <h2>Featured Projects</h2>
+          </div>
+          <div class="project-controls">
+            <input
+              type="search"
+              id="project-search"
+              class="search-input"
+              placeholder="Search projects or tech..."
+              aria-label="Search projects"
+            />
+          </div>
+        </div>
+
+        <div class="filter-bar" id="project-filters" role="tablist" aria-label="Filter projects by category">
+          <button class="filter-btn active" data-category="All" type="button">All</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <div class="loading-state">Loading projects from database...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2>Contact Me</h2>
+        </div>
+        <div class="contact-layout">
+          <div class="card contact-info">
+            <h3>Let's Collaborate</h3>
+            <p>
+              Open to software engineering &amp; web development internships, B.Tech project collaborations, and technical discussions.
+            </p>
+            <div class="contact-details">
+              <div>
+                <span class="detail-label">Email</span>
+                <a href="mailto:rajatmajumdar33@gmail.com" id="contact-email">rajatmajumdar33@gmail.com</a>
+              </div>
+              <div>
+                <span class="detail-label">Location</span>
+                <span id="contact-location">Uttarakhand, India</span>
+              </div>
+              <div>
+                <span class="detail-label">GitHub</span>
+                <a href="https://github.com/rajat-create" target="_blank" rel="noopener noreferrer" id="contact-github">
+                  github.com/rajat-create
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="card contact-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sender-name">Your Name</label>
+                <input type="text" id="sender-name" name="name" placeholder="e.g. Ananya Sharma" required minlength="2" />
+              </div>
+              <div class="form-group">
+                <label for="sender-email">Your Email</label>
+                <input type="email" id="sender-email" name="email" placeholder="you@example.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="sender-subject">Subject</label>
+              <input type="text" id="sender-subject" name="subject" placeholder="Internship Opportunity / Project Collaboration" required minlength="2" />
+            </div>
+
+            <div class="form-group">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" name="message" placeholder="Write your message here (min 10 characters)..." required minlength="10"></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn btn-primary" id="contact-submit-btn">Send Message</button>
+              <p class="form-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="footer-year">2026</span> Rajat • B.Tech 3rd Year CSE Full-Stack Project</p>
+      <div class="footer-links">
+        <a href="#top">Back to Top</a>
+        <a href="/admin.html">Admin Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop hidden" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close modal">&times;</button>
+      <span class="badge" id="modal-category">Category</span>
+      <h3 id="modal-title">Project Title</h3>
+      <p class="modal-summary" id="modal-summary"></p>
+      <div class="modal-section">
+        <h4>Overview</h4>
+        <p id="modal-description"></p>
+      </div>
+      <div class="modal-section" id="modal-highlights-wrap">
+        <h4>Key Engineering Highlights</h4>
+        <ul id="modal-highlights" class="modal-highlights"></ul>
+      </div>
+      <div class="modal-section">
+        <h4>Tech Stack</h4>
+        <div id="modal-tech" class="skill-tags"></div>
+      </div>
+      <div class="modal-actions" id="modal-links"></div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
