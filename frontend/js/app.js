@@ -61,10 +61,10 @@ function setupMobileNav() {
 
 function renderProfile(profile, stats) {
   if (profile) {
-    els.heroBadge.textContent = profile.badge_text;
-    els.heroName.textContent = profile.full_name;
-    els.heroHeadline.textContent = profile.headline;
-    els.heroGithub.href = profile.github_url;
+    if (els.heroBadge) els.heroBadge.textContent = profile.badge_text;
+    if (els.heroName) els.heroName.textContent = profile.full_name;
+    if (els.heroHeadline) els.heroHeadline.textContent = profile.headline;
+    if (els.heroGithub) els.heroGithub.href = profile.github_url;
 
     els.aboutBioPrimary.textContent = profile.bio_primary;
     els.aboutBioSecondary.textContent = profile.bio_secondary;

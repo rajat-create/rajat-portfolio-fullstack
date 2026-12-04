@@ -14,24 +14,21 @@
     type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='34' fill='%2338bdf8'%3ER%3C/text%3E%3C/svg%3E"
   />
-  <title>Rajat | CSE Student &amp; Full-Stack Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Montserrat:wght@700;900&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container nav-container">
-      <a href="#top" class="logo" id="brand-logo">
-        <span class="logo-mark" aria-hidden="true"></span>
-        Rajat<span>.dev</span>
-      </a>
+  <header class="site-header hero-navbar" id="navbar">
+    <div class="nav-container hero-nav-inner">
+      <a href="#top" class="nav-brand" id="brand-logo">RAJAT</a>
       <button
         class="nav-toggle"
         id="nav-toggle"
@@ -42,111 +39,55 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="nav-links" id="nav-links">
-        <a href="#about">About</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <a href="/admin.html" class="nav-admin-link">Admin CMS</a>
+        <a href="#top">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#architecture">ARCHITECTURE</a>
+        <a href="#skills">SKILLS</a>
+        <a href="#projects">PROJECTS</a>
+        <a href="#contact">CONTACT</a>
+        <a href="/admin.html" class="nav-admin-link">ADMIN CMS</a>
       </nav>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section (Editorial Split + Glowing Portrait) -->
-    <section class="hero container">
-      <div class="hero-stage">
-        <!-- Left Column: Display Name & Status Pills -->
-        <div class="hero-identity">
-          <h1 id="hero-title">
-            <span class="hero-greeting">Hi, I'm</span>
-            <span id="hero-name">Rajat</span><span class="hero-dot">.</span>
-          </h1>
-          <div class="hero-accent-bar" aria-hidden="true"></div>
+    <!-- Cinematic Hero Section (GSAP + ASCII Particle Portrait) -->
+    <section class="hero" aria-label="Introduction">
+      <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
-          <div class="status-pills">
-            <span class="status-pill status-pill-online">online</span>
-            <span class="badge" id="hero-badge">B.Tech CSE (3rd Year)</span>
-            <span class="badge" id="hero-badge">COER UNIVERSITY</span>
-          </div>
-
-          <div class="hero-socials">
-            <a
-              href="https://github.com/rajat-create"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="social-icon"
-              id="hero-github"
-              aria-label="GitHub Profile"
-              title="GitHub"
-            >
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.36 9.36 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/>
-              </svg>
-            </a>
-            <a href="mailto:rajatmajumdar33@gmail.com" class="social-icon" aria-label="Email Rajat" title="Email">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 7-10 6L2 7" />
-              </svg>
-            </a>
-            <a href="#contact" class="social-icon" aria-label="Contact Section" title="Contact">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              </svg>
-            </a>
-          </div>
+      <div class="hero-stage" id="hero-stage">
+        <div class="title-wrapper">
+          <div class="bouncing-dot" id="dot" aria-hidden="true"></div>
+          <h1 class="metallic-title" id="hero-title" aria-label="Rajat Portfolio">RAJAT</h1>
         </div>
-
-        <!-- Center Column: Glowing Portrait -->
-        <div class="hero-portrait-wrap">
-          <div class="portrait-rings" aria-hidden="true"></div>
-          <div class="portrait-glow" aria-hidden="true"></div>
-          <!-- Replace src with your own photo, e.g. /images/rajat.png -->
-          <img
-            src="images/profile.png"
-            alt="Portrait of Rajat"
-            class="hero-portrait"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="hero-portrait-fallback" aria-hidden="true">
-            <span>R</span>
-          </div>
-        </div>
-
-        <!-- Right Column: Intro & Pill CTAs -->
-        <div class="hero-intro">
-          <span class="intro-eyebrow">• Introduction</span>
-          <h2 class="headline-sub" id="hero-headline">
-            I build clean, scalable web &amp; software systems.
-          </h2>
-          <p class="hero-lead" id="hero-bio">
-            Computer Science undergraduate passionate about full-stack web engineering, interactive data dashboards, and performance-driven backend systems.
-          </p>
-          <div class="btn-group">
-            <a href="#projects" class="btn btn-primary">Explore Projects</a>
-            <a href="#contact" class="btn btn-outline">Get In Touch</a>
+        <div class="hero-subrow" id="hero-subrow">
+          <p class="role-text" id="hero-role">Full-Stack <span>Web Developer</span></p>
+          <div class="hero-subrow-links">
+            <a href="#projects" class="contact-link">Projects</a>
+            <a href="#contact" class="contact-link">Contact</a>
           </div>
         </div>
       </div>
 
       <!-- Floating Glass Stats Strip -->
-      <div class="stats-strip" id="stats-strip">
-        <div class="stat-item">
-          <span class="stat-value" id="stat-projects">--</span>
-          <span class="stat-label">Projects in DB</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value" id="stat-skills">--</span>
-          <span class="stat-label">Technical Skills</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value" id="stat-views">--</span>
-          <span class="stat-label">Recorded Visits</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-value stat-online" id="stat-health">Checking...</span>
-          <span class="stat-label">API &amp; SQLite Status</span>
+      <div class="container hero-stats-wrap">
+        <div class="stats-strip hero-stats-strip" id="stats-strip">
+          <div class="stat-item">
+            <span class="stat-value" id="stat-projects">--</span>
+            <span class="stat-label">Projects in DB</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-skills">--</span>
+            <span class="stat-label">Technical Skills</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="stat-views">--</span>
+            <span class="stat-label">Recorded Visits</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value stat-online" id="stat-health">Checking...</span>
+            <span class="stat-label">API &amp; SQLite Status</span>
+          </div>
         </div>
       </div>
     </section>
@@ -349,6 +290,7 @@
     </div>
   </div>
 
+  <script src="/js/hero.js" defer></script>
   <script type="module" src="/js/app.js"></script>
 </body>
 </html>
