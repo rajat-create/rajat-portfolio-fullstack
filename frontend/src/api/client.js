@@ -1,4 +1,4 @@
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://rajat-portfolio-fullstack-backend.onrender.com/api';
 const TOKEN_KEY = 'rajat_portfolio_admin_token';
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
