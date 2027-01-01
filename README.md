@@ -172,7 +172,7 @@ All endpoints below except `/api/admin/login` require `Authorization: Bearer <to
 ### Frontend (`frontend/.env` — copy from `frontend/.env.example`)
 | Variable | Purpose |
 | :--- | :--- |
-| `VITE_API_BASE_URL` | Base URL for backend API (default `http://localhost:5000/api`) |
+| `VITE_API_BASE_URL` | Base URL for backend API (default fallback: `https://rajat-portfolio-fullstack-backend.onrender.com/api`; local dev: `http://localhost:5000/api`). Trailing slashes are stripped and `/api` is auto-appended in `client.js` if omitted. |
 
 ---
 
@@ -210,6 +210,9 @@ npm run build
 
 ## Deployment Notes
 
-- **Frontend (Vercel)**: Set Root Directory to `frontend`, configure `VITE_API_BASE_URL` to your deployed backend URL, and rely on `frontend/vercel.json` for SPA route rewrites on `/admin`.
-- **Backend (Render / Railway / Node Host)**: Set Root Directory to `backend`, build command `npm install`, start command `npm start`, and configure all required environment variables from `backend/.env.example`.
+- **Live Backend (Render)**: `https://rajat-portfolio-fullstack-backend.onrender.com` — health check at `/api/health`. Set Root Directory to `backend`, build command `npm install`, start command `npm start`, and configure all required environment variables from `backend/.env.example`.
+  - Set `CORS_ORIGINS` to a comma-separated list of exact allowed frontend origins **without trailing slashes** (e.g., `https://<your-vercel-domain>,http://localhost:5173`).
+  - Free-tier Render instances spin down after inactivity, so the first request after sleep can take a few seconds.
+  - Ensure MongoDB Atlas Network Access allows outbound connections from your hosting provider.
+- **Frontend (Vercel)**: Set Root Directory to `frontend`, configure `VITE_API_BASE_URL` to `https://rajat-portfolio-fullstack-backend.onrender.com/api` (baked in at build time — redeploy after changing it), and rely on `frontend/vercel.json` for SPA route rewrites on `/admin`.
 - **Legacy Branch**: The original Python (Starlette + Uvicorn + SQLite) version remains available on the `main` branch.
