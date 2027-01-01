@@ -1,16 +1,32 @@
-# React + Vite
+# Rajat Portfolio — Frontend (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19 + Vite SPA for the `mern-stack` portfolio and Admin CMS.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install      # Install dependencies
+npm run dev      # Start Vite dev server (http://localhost:5173)
+npm run lint     # Run Oxlint checks
+npm run build    # Build production bundle to dist/
+npm run preview  # Preview production build locally
+```
 
-## React Compiler
+## Environment Variables
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Copy `.env.example` to `.env` and set:
 
-## Expanding the Oxlint configuration
+```env
+VITE_API_BASE_URL=http://localhost:5000/api
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- For production (Vercel), set `VITE_API_BASE_URL=https://rajat-portfolio-fullstack-backend.onrender.com/api` and redeploy whenever it changes (Vite embeds `VITE_*` variables at build time).
+- [src/api/client.js](src/api/client.js) strips trailing slashes and appends `/api` automatically if omitted, and falls back to the Render API URL when unset.
+- [vercel.json](vercel.json) rewrites all routes to `/index.html` so refreshing `/admin` works in production.
+
+## Key Modules
+
+- `src/pages/PortfolioPage.jsx` — Public portfolio, GSAP hero, skills matrix, debounced project search/filtering, Markdown modal, and honeypot-protected contact form.
+- `src/pages/AdminPage.jsx` — JWT-protected CMS with analytics, Cloudinary image/PDF uploads, `@dnd-kit` drag-and-drop project reordering, skills CRUD, and inbox triage.
+- `src/components/HeroCanvas.jsx` — GSAP timeline and 60 FPS HTML5 Canvas code-glyph portrait sampler.
+- `src/components/SeoHead.jsx` — Open Graph, Twitter Card, and JSON-LD `Person` metadata via `react-helmet-async`.
