@@ -172,7 +172,7 @@ All endpoints below except `/api/admin/login` require `Authorization: Bearer <to
 ### Frontend (`frontend/.env` — copy from `frontend/.env.example`)
 | Variable | Purpose |
 | :--- | :--- |
-| `VITE_API_BASE_URL` | Base URL for backend API (default fallback: `https://rajat-portfolio-fullstack-backend.onrender.com/api`; local dev: `http://localhost:5000/api`). Trailing slashes are stripped and `/api` is auto-appended in `client.js` if omitted. |
+| `VITE_API_BASE_URL` | Base URL for backend API (must include `/api`; default fallback: `https://rajat-portfolio-fullstack-backend.onrender.com/api`; local dev: `http://localhost:5000/api`) |
 
 ---
 
