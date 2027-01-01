@@ -1,10 +1,4 @@
-const RAW_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL ||
-  'https://rajat-portfolio-fullstack-backend.onrender.com/api'
-).replace(/\/+$/, '');
-const BASE_URL = RAW_BASE_URL.endsWith('/api')
-  ? RAW_BASE_URL
-  : `${RAW_BASE_URL}/api`;
+const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'https://rajat-portfolio-fullstack-backend.onrender.com/api';
 const TOKEN_KEY = 'rajat_portfolio_admin_token';
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
