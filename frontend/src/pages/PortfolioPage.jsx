@@ -35,9 +35,7 @@ export default function PortfolioPage() {
       })
       .catch((err) => {
         console.error('Failed to load portfolio:', err);
-        setApiError(
-          'Unable to reach backend API. Check VITE_API_BASE_URL and backend CORS_ORIGINS.'
-        );
+        setApiError('Unable to reach backend API. Start the server on port 5000.');
       });
   }, []);
 
